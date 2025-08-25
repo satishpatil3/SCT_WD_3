@@ -1,74 +1,113 @@
-*{
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-body{
+body {
     background-color: #cefdff;
     text-align: center;
+    font-family: Arial, sans-serif;
+    padding: 1rem;
 }
 
-.container{
-    height: 70vh;
+.container {
+    height: auto;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1.5vmin;
+    margin: 2rem 0;
 }
 
-.game{
-    height: 60vmin;
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
     width: 60vmin;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5vmin;
+    height: 60vmin;
+    max-width: 400px;
+    max-height: 400px;
+    margin: auto;
 }
-.box{
-    height: 18vmin;
-    width: 18vmin;
+
+.box {
     border-radius: 1rem;
     border: none;
     box-shadow: 0 0 1rem rgba(0,0,0,0.3);
     font-size: 8vmin;
     color: #A288E3;
     background-color: #CCFFCB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
 }
 
-#reset-btn{
-    padding: 1rem;
-    font-size: 1.25rem;
+#reset-btn,
+#newgame-btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
     background-color: #38023B;
     color: #fff;
     border-radius: 1rem;
-    border:none;
+    border: none;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: 0.3s ease;
 }
 
-
-#newgame-btn{
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #38023B;
-    color: #fff;
-    border-radius: 1rem;
-    border:none;
+#reset-btn:hover,
+#newgame-btn:hover {
+    background-color: #5a0570;
 }
 
-
-#msg{
+#msg {
     color: #A288E3;
-    font-size: 8vmin;
-
+    font-size: 6vmin;
+    text-align: center;
 }
-.msg-container{
-    height: 100vmin;
+
+.msg-container {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap:4rem;
+    gap: 2rem;
 }
-.hide{
+
+.hide {
     display: none;
+}
+
+@media (max-width: 480px) {
+    .game {
+        width: 90vmin;
+        height: 90vmin;
+        max-width: none;
+        max-height: none;
+    }
+
+    .box {
+        font-size: 14vmin;
+    }
+
+    #msg {
+        font-size: 8vmin;
+    }
+}
+
+@media (min-width: 768px) {
+    .game {
+        max-width: 500px;
+        max-height: 500px;
+    }
+
+    .box {
+        font-size: 6vmin;
+    }
+
+    #msg {
+        font-size: 4vmin;
+    }
 }
